@@ -1,0 +1,794 @@
+/* --- 1. CORE ENGINE & HYPER-TECH VARIABLE TOKENS --- */
+@import url('https://googleapis.com');
+
+html {
+    scroll-behavior: smooth;
+    background-color: #030207;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-main: #030207;
+    --panel-glass: rgba(13, 10, 24, 0.45);
+    --panel-solid: #0d0a18;
+    --neon-blue: #00f0ff;
+    --neon-purple: #9d00ff;
+    --blue-glow: rgba(0, 240, 255, 0.15);
+    --text-white: #f5f5fa;
+    --text-muted: #79768a;
+    --border-glow: rgba(0, 240, 255, 0.2);
+    --border-dim: rgba(255, 255, 255, 0.05);
+
+    --font-display: 'Syncopate', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+
+    /* Smooth, modern animation curves used by premium tech brands */
+    --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-white);
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    padding: 0 5rem;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Atmospheric Ambient Lighting Overlays (RGB PC Case style) */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(157, 0, 255, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* --- 2. THE STICKY HUD GLASS NAVBAR --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    margin: 2rem auto;
+    max-width: 1400px;
+    border: 1px solid var(--border-dim);
+    border-radius: 20px;
+    position: sticky;
+    top: 2rem;
+    background: rgba(13, 10, 24, 0.6);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    z-index: 1000;
+    transition: var(--ease-smooth);
+}
+
+header h1 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, var(--text-white), var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+nav a {
+    font-family: var(--font-display);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    margin-left: 1rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+    transition: var(--ease-smooth);
+}
+
+nav a:hover {
+    color: var(--neon-blue);
+    background: rgba(0, 240, 255, 0.05);
+}
+
+/* Subtle accent dot on the active link */
+nav a:hover::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background: var(--neon-blue);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* --- 3. HERO LAYER & XP SYSTEM --- */
+section:nth-of-type(1) {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 5rem;
+    align-items: center;
+    min-height: 85vh;
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--border-dim);
+}
+
+/* Clean, modern typographic endless scrolling ribbon */
+.aboutme {
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100vw;
+    position: relative;
+    left: -5rem;
+    grid-column: span 2;
+    margin-bottom: 2rem;
+    pointer-events: none;
+}
+
+.aboutme h1 {
+    font-family: var(--font-display);
+    font-size: 6rem;
+    font-weight: 700;
+    display: inline-block;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.15);
+    animation: kineticMarquee 26s linear infinite;
+}
+
+.paragraph p {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 620px;
+}
+
+/* Sleek Tech Level Tracker Widget */
+.level-tracker {
+    background: var(--panel-glass);
+    border: 1px solid var(--border-dim);
+    padding: 2rem;
+    border-radius: 24px;
+    max-width: 620px;
+    backdrop-filter: blur(12px);
+    transition: var(--ease-smooth);
+}
+
+.level-tracker:hover {
+    border-color: var(--border-glow);
+    box-shadow: 0 20px 40px var(--blue-glow);
+}
+
+.level-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.level-header .lvl {
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+.xp-bar-container {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.xp-bar-fill {
+    width: 78%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+    box-shadow: 0 0 15px var(--neon-blue);
+    border-radius: 10px;
+    animation: loadBar 2s var(--ease-smooth) forwards;
+}
+
+.xp-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.hero-img-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+section:nth-of-type(1) img {
+    max-width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 32px;
+    border: 1px solid var(--border-dim);
+    /* Futuristic organic morph shape animation loops */
+    animation: morphingShape 10s ease-in-out infinite alternate;
+    transition: var(--ease-smooth);
+}
+
+section:nth-of-type(1):hover img {
+    transform: scale(1.03) translateY(-10px);
+    border-color: var(--neon-blue);
+    box-shadow: 0 30px 60px rgba(0, 240, 255, 0.2);
+}
+
+/* --- 4. BENTO GEAR ARSENAL --- */
+.bento-section,
+.projects-section,
+.contact-section,
+#qualifications {
+    padding: 8rem 0;
+    border-bottom: 1px solid var(--border-dim);
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.bento-section h2,
+#qualifications h2,
+.projects-section h2,
+.contact-section h2 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 4rem;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+}
+
+.bento-card {
+    background: var(--panel-glass);
+    border: 1px solid var(--border-dim);
+    padding: 2.5rem;
+    border-radius: 28px;
+    backdrop-filter: blur(12px);
+    transition: var(--ease-smooth);
+}
+
+.bento-card h4 {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+}
+
+.large-bento {
+    grid-row: span 2;
+}
+
+.skill-item {
+    margin-bottom: 1.8rem;
+}
+
+.skill-item span {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.skill-item .bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    margin-top: 0.6rem;
+    overflow: hidden;
+}
+
+.skill-item .fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-blue), var(--text-white));
+    border-radius: 10px;
+}
+
+.medium-bento p {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    color: var(--text-white);
+    padding-left: 0.5rem;
+}
+
+.small-bento {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.status-pulse {
+    width: 12px;
+    height: 12px;
+    background: var(--neon-blue);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--neon-blue);
+    animation: blinker 2s ease-in-out infinite;
+}
+
+.status-text {
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.bento-card:hover {
+    border-color: var(--border-glow);
+    box-shadow: 0 20px 45px var(--blue-glow);
+    transform: translateY(-5px);
+    background: rgba(13, 10, 24, 0.75);
+}
+
+/* --- 5. QUEST ENGINE SYSTEM (QUALIFICATIONS) --- */
+.quest-card {
+    background: var(--panel-glass);
+    border: 1px solid var(--border-dim);
+    padding: 2.5rem 3.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(12px);
+    transition: var(--ease-smooth);
+}
+
+.quest-card:hover {
+    border-color: var(--border-glow);
+    transform: translateX(12px);
+    background: rgba(13, 10, 24, 0.75);
+    box-shadow: -10px 0px 30px var(--blue-glow);
+}
+
+.quest-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    transition: var(--ease-smooth);
+}
+
+.quest-card:hover h3 {
+    color: var(--neon-blue);
+}
+
+.quest-card p {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--neon-blue);
+    background: rgba(0, 240, 255, 0.08);
+    padding: 0.6rem 1.6rem;
+    border-radius: 50px;
+    border: 1px solid var(--border-glow);
+}
+
+/* --- 6. INTERACTIVE 3D LAYER PANELS (PROJECTS) --- */
+.project-wrapper {
+    margin-bottom: 6rem;
+}
+
+.project-wrapper h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+}
+
+.project-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.project-description {
+    background: var(--panel-glass);
+    border: 1px solid var(--border-dim);
+    padding: 3.5rem;
+    border-radius: 32px;
+    display: flex;
+    align-items: center;
+    backdrop-filter: blur(12px);
+    transition: var(--ease-smooth);
+}
+
+.project-description p {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    transition: var(--ease-smooth);
+}
+
+.project-visual {
+    background: rgba(13, 10, 24, 0.2);
+    border-radius: 32px;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--border-dim);
+    overflow: hidden;
+    transition: var(--ease-smooth);
+}
+
+.project-visual img {
+    max-width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 1px solid var(--border-dim);
+    transition: var(--ease-bounce);
+}
+
+/* Interlinked Hover States for Project Component Grid Packages */
+.project-wrapper:hover .project-description {
+    background: rgba(13, 10, 24, 0.75);
+    border-color: var(--border-glow);
+}
+
+.project-wrapper:hover .project-description p {
+    color: var(--text-white);
+}
+
+.project-wrapper:hover .project-visual {
+    border-color: var(--border-glow);
+    box-shadow: 0 20px 50px var(--blue-glow);
+    background: rgba(13, 10, 24, 0.5);
+}
+
+/* Modern Parallax depth tracking style tilt */
+.project-wrapper:hover .gameimg img {
+    transform: scale(1.05) rotate(-2deg) rotateX(6deg);
+    border-color: var(--neon-blue);
+}
+
+.project-wrapper:hover .webimage img {
+    transform: scale(1.05) rotate(2deg) rotateY(6deg);
+    border-color: var(--neon-blue);
+}
+
+/* --- 7. HARDWARE CONFIG CONSOLE TERMINAL (CONTACT) --- */
+.terminal-box {
+    background: #07060f;
+    border: 1px solid var(--border-dim);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+    max-width: 850px;
+    margin: 0 auto;
+    transition: var(--ease-smooth);
+}
+
+.terminal-box:hover {
+    border-color: var(--border-glow);
+    box-shadow: 0 30px 60px var(--blue-glow);
+}
+
+.terminal-header {
+    background: #0c0a15;
+    padding: 1.4rem 2rem;
+    display: flex;
+    align-items: center;
+    position: relative;
+    border-bottom: 1px solid var(--border-dim);
+}
+
+.terminal-header .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 9px;
+    background: var(--border-dim);
+}
+
+/* Subtle monochrome indicator terminal lights */
+.dot.red {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.dot.yellow {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.dot.green {
+    background: var(--neon-blue);
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.terminal-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    letter-spacing: 1px;
+}
+
+.terminal-body {
+    padding: 3rem;
+}
+
+.system-line {
+    color: var(--neon-blue);
+    font-size: 1.05rem;
+    margin-bottom: 2.5rem;
+    font-family: var(--font-display);
+    letter-spacing: 1px;
+}
+
+.terminal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+
+.input-line {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.prompt {
+    color: var(--text-white);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.terminal-form input,
+.terminal-form textarea {
+    background: #030208;
+    border: 1px solid var(--border-dim);
+    padding: 1.2rem;
+    border-radius: 14px;
+    color: var(--text-white);
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    transition: var(--ease-smooth);
+}
+
+.terminal-form input:focus,
+.terminal-form textarea:focus {
+    outline: none;
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+    background: #060511;
+}
+
+.terminal-btn {
+    align-self: flex-start;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+    color: var(--bg-main);
+    border: none;
+    padding: 1.2rem 2.6rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 14px;
+    cursor: pointer;
+    margin-top: 1rem;
+    box-shadow: 0 10px 25px rgba(0, 240, 255, 0.2);
+    transition: var(--ease-bounce);
+}
+
+.terminal-btn:hover {
+    transform: scale(1.04) translateY(-2px);
+    box-shadow: 0 20px 40px rgba(0, 240, 255, 0.4);
+    background: var(--text-white);
+}
+
+/* --- 8. FOOTER METADATA SYSTEM --- */
+footer {
+    text-align: center;
+    padding: 6rem 0;
+    border-top: 1px solid var(--border-dim);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+}
+
+/* --- 9. PERFORMANCE ANIMATION ENGINE KEYFRAMES --- */
+@keyframes kineticMarquee {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes morphingShape {
+    0% {
+        border-radius: 42% 58% 62% 38% / 60% 32% 68% 40%;
+    }
+
+    100% {
+        border-radius: 58% 42% 34% 66% / 42% 64% 36% 58%;
+    }
+}
+
+@keyframes loadBar {
+    from {
+        width: 0%;
+    }
+}
+
+@keyframes blinker {
+    50% {
+        opacity: 0.4;
+        filter: blur(0.5px);
+    }
+}
+
+/* --- 10. CELLULAR HUD SCALING MECHANICS --- */
+@media (max-width: 1100px) {
+    body {
+        padding: 0 2rem;
+        font-size: 1.1rem;
+    }
+
+    header {
+        padding: 1.5rem 2rem;
+        margin: 1rem auto;
+        top: 1rem;
+    }
+
+    .aboutme h1 {
+        font-size: 4.5rem;
+    }
+
+    section:nth-of-type(1) {
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 850px) {
+    header {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+        border-radius: 20px;
+        padding: 2rem 1.5rem;
+        position: relative;
+        top: 0;
+        margin-bottom: 2rem;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    nav a {
+        margin-left: 0;
+        padding: 0.5rem 1rem;
+        font-size: 0.7rem;
+    }
+
+    section:nth-of-type(1),
+    .project-content-grid,
+    .bento-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .aboutme {
+        left: -2rem;
+    }
+
+    .aboutme h1 {
+        font-size: 3rem;
+    }
+
+    .paragraph p {
+        max-width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    .level-tracker {
+        max-width: 100%;
+    }
+
+    .hero-img-container,
+    section:nth-of-type(1) div:last-child {
+        justify-content: center;
+    }
+
+    section:nth-of-type(1) img {
+        height: 340px;
+    }
+
+    .large-bento {
+        grid-row: auto;
+    }
+
+    .small-bento {
+        justify-content: center;
+    }
+
+    .quest-card {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+        padding: 2.5rem 2rem;
+    }
+
+    .quest-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .quest-card h3 {
+        font-size: 1.1rem;
+    }
+
+    .quest-card:hover h3 {
+        transform: none;
+    }
+
+    .project-wrapper h3 {
+        text-align: center;
+    }
+
+    .project-description {
+        padding: 2.5rem;
+    }
+
+    .project-visual img {
+        height: auto;
+        max-height: 250px;
+    }
+
+    .project-wrapper:hover .gameimg img,
+    .project-wrapper:hover .webimage img {
+        transform: scale(1.02);
+    }
+
+    .terminal-body {
+        padding: 1.5rem;
+    }
+
+    .terminal-btn {
+        align-self: center;
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+}

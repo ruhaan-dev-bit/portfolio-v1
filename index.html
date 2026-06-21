@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Ruhaan // Dev Blog Portfolio</title>
+</head>
+
+<body>
+    <!-- HUD NAVIGATION HEADER -->
+    <header>
+        <h1>RUHAAN.DEV</h1>
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#about">ABOUT</a>
+            <a href="#qualifications">LEVELS</a>
+            <a href="#projects">INVENTORY</a>
+            <a href="#contact">TERMINAL</a>
+        </nav>
+    </header>
+
+    <!-- HERO / ABOUT SECTION -->
+    <section id="home">
+        <div class="aboutme" id="about">
+            <h1>ABOUT ME • DEVELOPER • IN PROGRESS • </h1>
+        </div>
+        <div class="paragraph">
+            <p>I'm a BCA student and an aspiring web developer who loves turning ideas into interactive and visually
+                appealing websites. I'm constantly learning and experimenting with new technologies to improve my
+                skills. I also have a background in customer support, which has strengthened my communication, empathy,
+                and problem-solving abilities. My goal is to build meaningful digital experiences while growing as a
+                developer and professional.</p>
+            
+            <!-- GAMIFIED LEVEL TRACKER -->
+            <div class="level-tracker">
+                <div class="level-header">
+                    <span class="rank">RANK: ASPIRING DEVELOPER</span>
+                    <span class="lvl">LVL 02</span>
+                </div>
+                <div class="xp-bar-container">
+                    <div class="xp-bar-fill"></div>
+                </div>
+                <div class="xp-footer">
+                    <span>EXP: 2450 / 3000</span>
+                    <span>NEXT PERK: JAVASCRIPT MASTER</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-img-container">
+            <img src="image.png.png" alt="Ruhaan Profile">
+        </div>
+    </section>
+
+    <!-- TRENDY BENTO SKILLS GRID -->
+    <section class="bento-section">
+        <h2>SKILL ARSENAL</h2>
+        <div class="bento-grid">
+            <div class="bento-card large-bento">
+                <h4>CORE STACK</h4>
+                <div class="skill-item"><span>HTML5</span><div class="bar"><div class="fill" style="width: 90%"></div></div></div>
+                <div class="skill-item"><span>CSS3 / ANIMATIONS</span><div class="bar"><div class="fill" style="width: 85%"></div></div></div>
+                <div class="skill-item"><span>JAVASCRIPT</span><div class="bar"><div class="fill" style="width: 60%"></div></div></div>
+            </div>
+            <div class="bento-card medium-bento">
+                <h4>EQUIPPED GEAR</h4>
+                <p>• VS CODE</p>
+                <p>• GIT / GITHUB</p>
+                <p>• CUSTOMER EMPATHY</p>
+                <p>• UI ARCHITECTURE</p>
+            </div>
+            <div class="bento-card small-bento">
+                <h4>STATUS</h4>
+                <div class="status-pulse"></div>
+                <p class="status-text">AVAILABLE FOR PROJECTS</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUALIFICATIONS SECTION -->
+    <section id="qualifications">
+        <h2>QUEST LOG (QUALIFICATIONS)</h2>
+        <div class="quest-card">
+            <h3>MATRICULATION</h3>
+            <p>COMPLETED MATRICULATION IN 2023</p>
+        </div>
+        <div class="quest-card">
+            <h3>GRADUATION</h3>
+            <p>GRADUATED FROM HIGH SCHOOL IN 2025</p>
+        </div>
+    </section>
+
+    <!-- PROJECTS INVENTORY SECTION -->
+    <section id="projects" class="projects-section">
+        <h2>PROJECT INVENTORY</h2>
+        
+        <div class="project-wrapper">
+            <h3>FIRST GAME</h3>
+            <div class="project-content-grid">
+                <div class="firstgame project-description">
+                    <p>MADE MY FIRST GAME IN 2026, A FAST-PACED FLAPPY BIRD REPLICA DEVOTED TO PHYSICS RIGGING AND COLLISION DETECTION ARRAYS.</p>
+                </div>
+                <div class="gameimg project-visual">
+                    <img src="image2.png" alt="Flappy Bird Project">
+                </div>
+            </div>
+        </div>
+
+        <div class="project-wrapper">
+            <h3>FIRST TRIAL WEBPAGE</h3>
+            <div class="project-content-grid">
+                <div class="firstpage project-description">
+                    <p>I DESIGNED AND ARCHITECTED A CLEAN, MINIMAL TRIAL WEBPAGE INTEGRATED AROUND STRUCTURAL DATA STORAGE MODULES.</p>
+                </div>
+                <div class="webimage project-visual">
+                    <img src="image3.png" alt="Webpage Project">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TERMINAL CONTACT SECTION -->
+    <section id="contact" class="contact-section">
+        <h2>SECURE TERMINAL COMMS</h2>
+        <div class="terminal-box">
+            <div class="terminal-header">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+                <span class="terminal-title">guest@ruhaan.dev: ~</span>
+            </div>
+            <div class="terminal-body">
+                <p class="system-line">ruhaan.dev incoming transmission established...</p>
+                <form class="terminal-form" onsubmit="event.preventDefault();">
+                    <div class="input-line">
+                        <span class="prompt">ruhaan.dev > name:</span>
+                        <input type="text" placeholder="YOUR NAME" required autocomplete="off">
+                    </div>
+                    <div class="input-line">
+                        <span class="prompt">ruhaan.dev > email:</span>
+                        <input type="email" placeholder="YOUR EMAIL" required autocomplete="off">
+                    </div>
+                    <div class="input-line">
+                        <span class="prompt">ruhaan.dev > message:</span>
+                        <textarea placeholder="ENTER TRANSMISSION MESSAGE" required rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="terminal-btn">> EXECUTE TRANSMISSION</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>MADE BY RUHAAN FOR FUN</p>
+    </footer>
+</body>
+
+</html>
